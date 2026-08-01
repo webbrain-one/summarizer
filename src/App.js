@@ -21,11 +21,11 @@ function App() {
 
   async function getCurrentTabHtml() {
     let queryOptions = { active: true, currentWindow: true };
-    const tabs = await chrome.tabs.query(queryOptions);
+    const tabs = await window.chrome.tabs.query(queryOptions);
 
     let result;
     try {
-      [{ result }] = await chrome.scripting.executeScript({
+      [{ result }] = await window.chrome.scripting.executeScript({
         target: { tabId: tabs[0].id },
         func: () => document.documentElement.innerText,
       });
